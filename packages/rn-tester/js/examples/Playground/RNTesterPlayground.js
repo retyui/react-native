@@ -12,14 +12,31 @@ import type {RNTesterModuleExample} from '../../types/RNTesterTypes';
 
 import RNTesterText from '../../components/RNTesterText';
 import * as React from 'react';
-import {StyleSheet, View} from 'react-native';
+import {StyleSheet, TextInput, View} from 'react-native';
 
+// Tap each input. The soft keyboard should stay hidden for both, because both
+// set showSoftInputOnFocus={false}.
+//
+// Actual: keyboardType="numeric" keeps it hidden. inputMode="numeric" shows it.
 function Playground() {
   return (
     <View style={styles.container}>
       <RNTesterText>
-        Edit "RNTesterPlayground.js" to change this file
+        keyboardType="numeric" + showSoftInputOnFocus=false (keyboard hidden)
       </RNTesterText>
+      <TextInput
+        keyboardType="numeric"
+        showSoftInputOnFocus={false}
+        style={styles.input}
+      />
+      <RNTesterText>
+        inputMode="numeric" + showSoftInputOnFocus=false (keyboard shown)
+      </RNTesterText>
+      <TextInput
+        inputMode="numeric"
+        showSoftInputOnFocus={false}
+        style={styles.input}
+      />
     </View>
   );
 }
@@ -27,6 +44,11 @@ function Playground() {
 const styles = StyleSheet.create({
   container: {
     padding: 10,
+  },
+  input: {
+    borderWidth: 1,
+    marginBottom: 20,
+    padding: 8,
   },
 });
 
